@@ -1,6 +1,7 @@
 import { motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { useState } from 'react'
 import { Magnetic } from './Magnetic'
+import { useSiteText } from '../content/useSiteText'
 
 const LINKS = [
   { href: '#services', label: 'Services' },
@@ -13,6 +14,8 @@ export function Nav() {
   const { scrollY } = useScroll()
   const [hidden, setHidden] = useState(false)
   const [solid, setSolid] = useState(false)
+  const brand = useSiteText('nav.brand')
+  const cta = useSiteText('nav.cta')
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     const prev = scrollY.getPrevious() ?? 0
@@ -32,7 +35,7 @@ export function Nav() {
         }`}
       >
         <a href="#top" className="font-display text-xl tracking-tight text-paper">
-          Rouge<span className="text-brand-400">.</span>
+          {brand}<span className="text-brand-400">.</span>
         </a>
 
         <nav className="hidden md:flex items-center gap-9">
@@ -53,7 +56,7 @@ export function Nav() {
             href="#booking"
             className="inline-flex items-center rounded-full bg-brand-500 px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-brand-400"
           >
-            Book Now
+            {cta}
           </a>
         </Magnetic>
       </div>

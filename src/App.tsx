@@ -1,31 +1,26 @@
-import { useLenis } from './lib/useLenis'
-import { Nav } from './components/Nav'
-import { Hero } from './components/Hero'
-import { Philosophy } from './components/Philosophy'
-import { Services } from './components/Services'
-import { About } from './components/About'
-import { Gallery } from './components/Gallery'
-import { Testimonials } from './components/Testimonials'
-import { Booking } from './components/Booking'
-import { Footer } from './components/Footer'
+import { Routes, Route } from 'react-router-dom'
+import { MarketingSite } from './MarketingSite'
+import { SignIn } from './dashboard/SignIn'
+import { DashboardLayout } from './dashboard/DashboardLayout'
+import { AppointmentsView } from './dashboard/AppointmentsView'
+import { ClientsView } from './dashboard/ClientsView'
+import { ClientProfile } from './dashboard/ClientProfile'
+import { NewClient } from './dashboard/NewClient'
+import { SiteEditorView } from './dashboard/SiteEditorView'
 
 function App() {
-  useLenis()
-
   return (
-    <>
-      <Nav />
-      <main>
-        <Hero />
-        <Philosophy />
-        <Services />
-        <About />
-        <Gallery />
-        <Testimonials />
-        <Booking />
-      </main>
-      <Footer />
-    </>
+    <Routes>
+      <Route path="/" element={<MarketingSite />} />
+      <Route path="/sign-in" element={<SignIn />} />
+      <Route path="/dashboard" element={<DashboardLayout />}>
+        <Route index element={<AppointmentsView />} />
+        <Route path="clients" element={<ClientsView />} />
+        <Route path="clients/new" element={<NewClient />} />
+        <Route path="clients/:id" element={<ClientProfile />} />
+        <Route path="site" element={<SiteEditorView />} />
+      </Route>
+    </Routes>
   )
 }
 

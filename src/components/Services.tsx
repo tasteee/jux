@@ -1,17 +1,29 @@
 import { useState } from 'react'
+import { useQuery } from 'convex/react'
+import { api } from '../../convex/_generated/api'
 import { Reveal } from './Reveal'
+import { useSiteText } from '../content/useSiteText'
 
-const SERVICES = [
-  { n: '01', name: 'Signature Facial', duration: '75 min', price: '$165' },
-  { n: '02', name: 'Dermaplaning', duration: '45 min', price: '$95' },
-  { n: '03', name: 'Chemical Resurfacing', duration: '60 min', price: '$140' },
-  { n: '04', name: 'Microneedling', duration: '90 min', price: '$280' },
-  { n: '05', name: 'LED Light Therapy', duration: '30 min', price: '$60' },
-  { n: '06', name: 'Bridal Skin Prep', duration: 'Custom', price: 'Inquire' },
+const FALLBACK_SERVICES = [
+  { id: '01', name: 'Signature Facial', duration: '75 min', price: '$165' },
+  { id: '02', name: 'Dermaplaning', duration: '45 min', price: '$95' },
+  { id: '03', name: 'Chemical Resurfacing', duration: '60 min', price: '$140' },
+  { id: '04', name: 'Microneedling', duration: '90 min', price: '$280' },
+  { id: '05', name: 'LED Light Therapy', duration: '30 min', price: '$60' },
+  { id: '06', name: 'Bridal Skin Prep', duration: 'Custom', price: 'Inquire' },
 ]
 
 export function Services() {
   const [active, setActive] = useState<string | null>(null)
+  const eyebrow = useSiteText('services.eyebrow')
+  const heading = useSiteText('services.heading')
+  const description = useSiteText('services.description')
+
+  const remoteServices = useQuery(api.services.listPublic)
+  const services =
+    remoteServices && remoteServices.length > 0
+      ? remoteServices.map((s, i) => ({ id: s._id, name: s.name, duration: s.duration, price: s.price, n: String(i + 1).padStart(2, '0') }))
+      : FALLBACK_SERVICES.map((s) => ({ ...s, n: s.id }))
 
   return (
     <section id="services" className="grain relative bg-ink px-6 py-28 text-paper md:px-10 md:py-40">
@@ -20,23 +32,19 @@ export function Services() {
           <div>
             <p className="mb-5 flex items-center gap-4 text-xs uppercase tracking-[0.3em] text-brand-300">
               <span className="font-display text-2xl text-brand-400/40">02</span>
-              Services
+              {eyebrow}
             </p>
-            <h2 className="font-display text-5xl tracking-tightest md:text-6xl">
-              The treatment menu
-            </h2>
+            <h2 className="font-display text-5xl tracking-tightest md:text-6xl">{heading}</h2>
           </div>
-          <p className="max-w-xs text-sm text-paper/50">
-            Each service is tailored in-session. Pricing reflects a starting point, not a ceiling on care.
-          </p>
+          <p className="max-w-xs text-sm text-paper/50">{description}</p>
         </Reveal>
 
         <div>
-          {SERVICES.map((s, i) => (
-            <Reveal key={s.n} delay={i * 0.05}>
+          {services.map((s, i) => (
+            <Reveal key={s.id} delay={i * 0.05}>
               <a
                 href="#booking"
-                onMouseEnter={() => setActive(s.n)}
+                onMouseEnter={() => setActive(s.id)}
                 onMouseLeave={() => setActive(null)}
                 className="group relative flex items-center justify-between border-t border-paper/10 py-7 transition-colors last:border-b"
               >
@@ -55,7 +63,7 @@ export function Services() {
                   <span className="font-display text-xl text-brand-300">{s.price}</span>
                   <span
                     className={`text-xl transition-transform duration-300 ${
-                      active === s.n ? 'translate-x-1 text-brand-300' : 'text-paper/30'
+                      active === s.id ? 'translate-x-1 text-brand-300' : 'text-paper/30'
                     }`}
                   >
                     &rarr;

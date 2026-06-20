@@ -1,15 +1,9 @@
 import { motion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 import { Reveal } from './Reveal'
+import { useSiteText } from '../content/useSiteText'
 
-const ITEMS = [
-  { label: 'Studio Space', span: 'md:row-span-2' },
-  { label: 'Treatment Detail', span: '' },
-  { label: 'Before & After', span: '' },
-  { label: 'Product Edit', span: '' },
-  { label: 'In Session', span: 'md:row-span-2' },
-  { label: 'Texture & Tools', span: '' },
-]
+const SPANS = ['md:row-span-2', '', '', '', 'md:row-span-2', '']
 
 function GalleryCard({ label, span, index }: { label: string; span: string; index: number }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -33,22 +27,31 @@ function GalleryCard({ label, span, index }: { label: string; span: string; inde
 }
 
 export function Gallery() {
+  const eyebrow = useSiteText('gallery.eyebrow')
+  const heading = useSiteText('gallery.heading')
+  const labels = [
+    useSiteText('gallery.item1'),
+    useSiteText('gallery.item2'),
+    useSiteText('gallery.item3'),
+    useSiteText('gallery.item4'),
+    useSiteText('gallery.item5'),
+    useSiteText('gallery.item6'),
+  ]
+
   return (
     <section id="gallery" className="grain relative bg-ink px-6 py-28 text-paper md:px-10 md:py-40">
       <div className="mx-auto max-w-6xl">
         <Reveal className="mb-16">
           <p className="mb-5 flex items-center gap-4 text-xs uppercase tracking-[0.3em] text-brand-300">
             <span className="font-display text-2xl text-brand-400/40">04</span>
-            Gallery
+            {eyebrow}
           </p>
-          <h2 className="font-display text-5xl tracking-tightest md:text-6xl">
-            A closer look.
-          </h2>
+          <h2 className="font-display text-5xl tracking-tightest md:text-6xl">{heading}</h2>
         </Reveal>
 
         <div className="grid auto-rows-[220px] grid-cols-1 gap-5 md:grid-cols-3">
-          {ITEMS.map((item, i) => (
-            <GalleryCard key={item.label} label={item.label} span={item.span} index={i} />
+          {labels.map((label, i) => (
+            <GalleryCard key={i} label={label} span={SPANS[i]} index={i} />
           ))}
         </div>
       </div>

@@ -2,10 +2,21 @@ import { motion, useScroll, useTransform } from 'motion/react'
 import { useRef } from 'react'
 import { RevealText } from './Reveal'
 import { Magnetic } from './Magnetic'
+import { useSiteText } from '../content/useSiteText'
 
 export function Hero() {
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+
+  const eyebrow = useSiteText('hero.eyebrow')
+  const heading1 = useSiteText('hero.heading1')
+  const heading2 = useSiteText('hero.heading2')
+  const subhead = useSiteText('hero.subhead')
+  const ctaPrimary = useSiteText('hero.ctaPrimary')
+  const ctaSecondary = useSiteText('hero.ctaSecondary')
+  const tagLeft = useSiteText('hero.tagLeft')
+  const tagRight = useSiteText('hero.tagRight')
+  const scrollLabel = useSiteText('hero.scrollLabel')
 
   const blobY = useTransform(scrollYProgress, [0, 1], [0, 180])
   const contentY = useTransform(scrollYProgress, [0, 1], [0, 120])
@@ -41,13 +52,13 @@ export function Hero() {
           className="mb-6 flex items-center gap-3 text-xs uppercase tracking-[0.3em] text-brand-300"
         >
           <span className="h-px w-8 bg-brand-400" />
-          Skin &amp; Beauty Studio
+          {eyebrow}
         </motion.p>
 
         <h1 className="font-display text-[13vw] leading-[0.95] tracking-tightest md:text-[7.5vw]">
-          <RevealText text="Skin is the" delay={0.3} />
+          <RevealText text={heading1} delay={0.3} />
           <br />
-          <RevealText text="canvas." delay={0.55} className="italic text-brand-400" />
+          <RevealText text={heading2} delay={0.55} className="italic text-brand-400" />
         </h1>
 
         <motion.p
@@ -56,8 +67,7 @@ export function Hero() {
           transition={{ duration: 0.8, delay: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="mt-8 max-w-md text-base text-paper/60 md:text-lg"
         >
-          Bespoke facials, advanced skin therapy, and an artist's eye —
-          for the woman who refuses to blend in.
+          {subhead}
         </motion.p>
 
         <motion.div
@@ -71,7 +81,7 @@ export function Hero() {
               href="#booking"
               className="inline-flex items-center rounded-full bg-brand-500 px-7 py-3.5 text-sm font-medium tracking-wide text-paper transition-colors hover:bg-brand-400"
             >
-              Book a Session
+              {ctaPrimary}
             </a>
           </Magnetic>
           <Magnetic>
@@ -79,7 +89,7 @@ export function Hero() {
               href="#services"
               className="inline-flex items-center rounded-full border border-paper/25 px-7 py-3.5 text-sm font-medium tracking-wide text-paper/90 transition-colors hover:border-paper/60"
             >
-              View Services
+              {ctaSecondary}
             </a>
           </Magnetic>
         </motion.div>
@@ -91,16 +101,16 @@ export function Hero() {
         transition={{ duration: 0.8, delay: 1.4 }}
         className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-6 pb-8 text-xs uppercase tracking-[0.25em] text-paper/40 md:px-10"
       >
-        <span>Est. Studio</span>
+        <span>{tagLeft}</span>
         <motion.div
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
           className="flex flex-col items-center gap-2"
         >
-          <span className="hidden md:inline">Scroll</span>
+          <span className="hidden md:inline">{scrollLabel}</span>
           <span className="h-8 w-px bg-paper/30" />
         </motion.div>
-        <span>Private Studio</span>
+        <span>{tagRight}</span>
       </motion.div>
     </section>
   )
