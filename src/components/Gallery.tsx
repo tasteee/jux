@@ -1,0 +1,57 @@
+import { motion, useScroll, useTransform } from 'motion/react'
+import { useRef } from 'react'
+import { Reveal } from './Reveal'
+
+const ITEMS = [
+  { label: 'Studio Space', span: 'md:row-span-2' },
+  { label: 'Treatment Detail', span: '' },
+  { label: 'Before & After', span: '' },
+  { label: 'Product Edit', span: '' },
+  { label: 'In Session', span: 'md:row-span-2' },
+  { label: 'Texture & Tools', span: '' },
+]
+
+function GalleryCard({ label, span, index }: { label: string; span: string; index: number }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], [-24, 24])
+
+  return (
+    <Reveal delay={(index % 3) * 0.08} className={span}>
+      <div ref={ref} className="group relative h-full min-h-[220px] overflow-hidden rounded-2xl bg-ink-soft">
+        <motion.div
+          style={{ y }}
+          className="absolute inset-[-12%] bg-gradient-to-br from-brand-600/60 via-ink-soft to-ink transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+        />
+        <div className="absolute inset-0 bg-ink/0 transition-colors duration-500 group-hover:bg-ink/10" />
+        <span className="absolute bottom-5 left-5 text-sm uppercase tracking-[0.2em] text-paper/70">
+          {label}
+        </span>
+      </div>
+    </Reveal>
+  )
+}
+
+export function Gallery() {
+  return (
+    <section id="gallery" className="grain relative bg-ink px-6 py-28 text-paper md:px-10 md:py-40">
+      <div className="mx-auto max-w-6xl">
+        <Reveal className="mb-16">
+          <p className="mb-5 flex items-center gap-4 text-xs uppercase tracking-[0.3em] text-brand-300">
+            <span className="font-display text-2xl text-brand-400/40">04</span>
+            Gallery
+          </p>
+          <h2 className="font-display text-5xl tracking-tightest md:text-6xl">
+            A closer look.
+          </h2>
+        </Reveal>
+
+        <div className="grid auto-rows-[220px] grid-cols-1 gap-5 md:grid-cols-3">
+          {ITEMS.map((item, i) => (
+            <GalleryCard key={item.label} label={item.label} span={item.span} index={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
