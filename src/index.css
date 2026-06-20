@@ -1,21 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap");
 
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @theme {
-  --font-display: 'Fraunces', 'Times New Roman', serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
 
   --color-ink: #0a0707;
   --color-ink-soft: #16100f;
   --color-paper: #f8f2ee;
   --color-paper-soft: #efe3de;
-  --color-brand-700: #5e0f1d;
-  --color-brand-600: #7a1426;
-  --color-brand-500: #9a1b2e;
-  --color-brand-400: #c4263d;
-  --color-brand-300: #e6748a;
-  --color-brand-100: #ecd2d4;
+  /* Neutral grayscale defaults so the first paint is colorless and the
+     real brand color fills in (via the global transition) once the theme
+     query resolves, rather than flashing red → chosen color. */
+  --color-brand-700: #3f3f3f;
+  --color-brand-600: #525252;
+  --color-brand-500: #5e5e5e;
+  --color-brand-400: #757575;
+  --color-brand-300: #a0a0a0;
+  --color-brand-100: #d8d8d8;
 
   --tracking-tightest: -0.04em;
 }
@@ -27,6 +30,19 @@
 
   html {
     scroll-behavior: auto;
+    scrollbar-color: var(--color-brand-500) var(--color-paper-soft);
+    scrollbar-width: thin;
+  }
+
+  /* One-time color fill on initial load: the brand vars start grayscale and
+     animate to the chosen color once the theme resolves. The `theme-boot`
+     class is set on <html> at first paint and removed after the fill, so this
+     slow transition never applies to hovers or other interactions. */
+  .theme-boot * {
+    transition:
+      color 1.5s ease,
+      background-color 1.5s ease,
+      border-color 1.5s ease;
   }
 
   body {
@@ -44,6 +60,64 @@
     background: var(--color-brand-500);
     color: var(--color-paper);
   }
+
+  ::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-paper-soft);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-brand-500);
+    border: 3px solid var(--color-paper-soft);
+    border-radius: 999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-brand-400);
+  }
+}
+
+@layer components {
+  /* ----- Dashboard design system -------------------------------------- *
+   * Grayscale-driven, hairline borders, generous whitespace, no shadows.
+   * The brand color is reserved as a restrained accent (primary actions,
+   * active states, focus, and key data), and tracks the site theme. */
+
+  .ui-eyebrow {
+    @apply text-[11px] font-medium uppercase tracking-[0.22em] text-ink/40;
+  }
+
+  .ui-label {
+    @apply text-xs font-medium text-ink/55;
+  }
+
+  .ui-field {
+    @apply w-full rounded-lg border border-ink/20 bg-white px-3.5 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-brand-400;
+  }
+
+  .ui-card {
+    @apply rounded-xl border border-ink/15 bg-white;
+  }
+
+  .ui-btn-primary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand-500 px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-brand-600 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .ui-btn-secondary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-ink/20 px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:border-ink/35 hover:bg-ink/[0.04] disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .ui-btn-ghost {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-3.5 py-2.5 text-sm font-medium text-ink/60 transition-colors hover:bg-ink/[0.05] hover:text-ink;
+  }
+
+  .ui-icon-btn {
+    @apply inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-ink/20 text-base text-ink/65 transition-colors hover:border-ink/35 hover:bg-ink/[0.04] hover:text-ink;
+  }
 }
 
 @layer utilities {
@@ -51,12 +125,41 @@
     font-family: var(--font-display);
   }
 
+  .animate-marquee {
+    animation: marquee 22s linear infinite;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0%);
+    }
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* Uniform editorial grade for every owner-supplied photo (see SitePhoto).
+     Muted + slightly warm so mismatched source images read as one set. */
+  .site-photo {
+    filter: grayscale(0.62) saturate(0.78) contrast(1.07) brightness(0.97);
+  }
+
+  /* Brand-tinted multiply pass that unifies hues, plus a bottom ink fade that
+     keeps overlaid labels and captions legible. Transparent areas multiply to
+     a no-op, so only midtones/shadows pick up the cast. */
+  .site-photo-tint {
+    background:
+      linear-gradient(to top, color-mix(in srgb, var(--color-ink) 48%, transparent), transparent 58%),
+      color-mix(in srgb, var(--color-brand-700) 16%, transparent);
+    mix-blend-mode: multiply;
+  }
+
   .grain {
     position: relative;
   }
 
   .grain::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     pointer-events: none;

@@ -4,11 +4,13 @@ import { useNavigate } from 'react-router-dom'
 import { useAuthActions } from '@convex-dev/auth/react'
 import { useConvexAuth } from 'convex/react'
 import { Navigate } from 'react-router-dom'
+import { useSiteTheme } from '../content/useSiteTheme'
 
 export function SignIn() {
   const { signIn } = useAuthActions()
   const { isAuthenticated, isLoading } = useConvexAuth()
   const navigate = useNavigate()
+  useSiteTheme()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState<string | null>(null)
@@ -31,45 +33,52 @@ export function SignIn() {
   }
 
   return (
-    <div className="grain flex min-h-screen items-center justify-center bg-ink px-6 text-paper">
+    <div className="flex min-h-screen items-center justify-center bg-paper px-6 text-ink">
       <div className="w-full max-w-sm">
-        <p className="mb-2 text-xs uppercase tracking-[0.3em] text-brand-300">Studio Access</p>
-        <h1 className="mb-10 font-display text-4xl tracking-tightest">Sign in</h1>
+        <div className="mb-8 flex items-center gap-2.5">
+          <span className="h-6 w-6 rounded-md bg-brand-500" />
+          <span className="font-display text-xl tracking-tightest">Studio</span>
+        </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-          <label className="flex flex-col gap-2">
-            <span className="text-xs uppercase tracking-[0.2em] text-paper/50">Email</span>
-            <input
-              type="email"
-              required
-              autoFocus
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="border-b border-paper/20 bg-transparent py-2 text-lg outline-none transition-colors focus:border-brand-400"
-            />
-          </label>
+        <div className="ui-card p-8">
+          <p className="ui-eyebrow">Studio access</p>
+          <h1 className="mt-2 mb-7 font-display text-3xl tracking-tightest">Sign in</h1>
 
-          <label className="flex flex-col gap-2">
-            <span className="text-xs uppercase tracking-[0.2em] text-paper/50">Password</span>
-            <input
-              type="password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="border-b border-paper/20 bg-transparent py-2 text-lg outline-none transition-colors focus:border-brand-400"
-            />
-          </label>
+          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+            <label className="flex flex-col gap-1.5">
+              <span className="ui-label">Email</span>
+              <input
+                type="email"
+                required
+                autoFocus
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="ui-field"
+              />
+            </label>
 
-          {error && <p className="text-sm text-brand-300">{error}</p>}
+            <label className="flex flex-col gap-1.5">
+              <span className="ui-label">Password</span>
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="ui-field"
+              />
+            </label>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="mt-4 bg-brand-500 py-3 text-sm uppercase tracking-[0.2em] text-paper transition-colors hover:bg-brand-400 disabled:opacity-50"
-          >
-            {submitting ? 'Signing in…' : 'Sign in'}
-          </button>
-        </form>
+            {error && (
+              <p className="rounded-lg border border-brand-500/30 bg-brand-100/40 px-3 py-2 text-sm text-brand-700">
+                {error}
+              </p>
+            )}
+
+            <button type="submit" disabled={submitting} className="ui-btn-primary mt-2 w-full">
+              {submitting ? 'Signing in…' : 'Sign in'}
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   )

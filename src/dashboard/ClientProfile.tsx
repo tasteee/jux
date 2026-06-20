@@ -80,20 +80,20 @@ export function ClientProfile() {
 
   if (editing) {
     return (
-      <div className="p-8">
-        <p className="text-xs uppercase tracking-[0.2em] text-brand-500">Edit client</p>
-        <h1 className="mb-8 font-display text-3xl tracking-tightest">{client.name}</h1>
-        <form onSubmit={handleSave} className="max-w-3xl">
-          <div className="grid grid-cols-2 gap-4">
+      <div className="px-10 py-8">
+        <p className="ui-eyebrow">Edit client</p>
+        <h1 className="mt-1.5 mb-8 font-display text-3xl tracking-tightest">{client.name}</h1>
+        <form onSubmit={handleSave} className="ui-card max-w-3xl p-8">
+          <div className="grid grid-cols-2 gap-5">
             {FIELD_GROUPS.map((field) => (
-              <label key={field.key} className={`flex flex-col gap-1 ${field.full ? 'col-span-2' : ''}`}>
-                <span className="text-xs uppercase tracking-[0.15em] text-ink/50">{field.label}</span>
+              <label key={field.key} className={`flex flex-col gap-1.5 ${field.full ? 'col-span-2' : ''}`}>
+                <span className="ui-label">{field.label}</span>
                 {field.full ? (
                   <textarea
                     rows={3}
                     value={fields[field.key] ?? ''}
                     onChange={(e) => setFields((f) => ({ ...f, [field.key]: e.target.value }))}
-                    className="border border-ink/15 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500"
+                    className="ui-field resize-none"
                   />
                 ) : (
                   <input
@@ -101,18 +101,18 @@ export function ClientProfile() {
                     required={field.key === 'name'}
                     value={fields[field.key] ?? ''}
                     onChange={(e) => setFields((f) => ({ ...f, [field.key]: e.target.value }))}
-                    className="border border-ink/15 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500"
+                    className="ui-field"
                   />
                 )}
               </label>
             ))}
           </div>
-          <div className="mt-8 flex gap-3">
-            <button type="button" onClick={() => setEditing(false)} className="px-4 py-2.5 text-sm text-ink/50 hover:text-ink">
+          <div className="mt-8 flex justify-end gap-2 border-t border-ink/10 pt-6">
+            <button type="button" onClick={() => setEditing(false)} className="ui-btn-ghost">
               Cancel
             </button>
-            <button type="submit" className="bg-brand-500 px-6 py-2.5 text-sm uppercase tracking-[0.15em] text-paper transition-colors hover:bg-brand-600">
-              Save
+            <button type="submit" className="ui-btn-primary">
+              Save changes
             </button>
           </div>
         </form>
@@ -121,20 +121,27 @@ export function ClientProfile() {
   }
 
   return (
-    <div className="p-8">
-      <div className="mb-8 flex items-start justify-between">
-        <div>
-          <Link to="/dashboard/clients" className="text-xs uppercase tracking-[0.2em] text-brand-500">
-            ← Clients
-          </Link>
-          <h1 className="mt-1 font-display text-4xl tracking-tightest">{client.name}</h1>
-          <p className="mt-1 text-sm text-ink/50">{[client.email, client.phone].filter(Boolean).join(' · ') || '—'}</p>
+    <div className="px-10 py-8">
+      <Link to="/dashboard/clients" className="text-sm text-ink/45 transition-colors hover:text-ink">
+        ← Clients
+      </Link>
+      <div className="mt-4 mb-8 flex items-start justify-between border-b border-ink/15 pb-8">
+        <div className="flex items-center gap-4">
+          <span className="flex h-14 w-14 flex-none items-center justify-center rounded-full border border-ink/15 bg-paper-soft font-display text-xl text-ink/70">
+            {client.name.trim().charAt(0).toUpperCase() || '?'}
+          </span>
+          <div>
+            <h1 className="font-display text-4xl tracking-tightest">{client.name}</h1>
+            <p className="mt-1 text-sm text-ink/50">
+              {[client.email, client.phone].filter(Boolean).join(' · ') || '—'}
+            </p>
+          </div>
         </div>
-        <div className="flex gap-3">
-          <button onClick={startEditing} className="border border-ink/15 px-4 py-2 text-sm hover:bg-ink/5">
+        <div className="flex items-center gap-2">
+          <button onClick={startEditing} className="ui-btn-secondary">
             Edit
           </button>
-          <button onClick={handleDelete} className="text-sm text-brand-500 hover:text-brand-600">
+          <button onClick={handleDelete} className="ui-btn-ghost text-ink/45 hover:text-brand-500">
             Delete
           </button>
         </div>
@@ -145,28 +152,36 @@ export function ClientProfile() {
           <NotesEditor clientId={clientId} initialContent={client.notesContent} />
         </div>
 
-        <div className="flex flex-col gap-6">
-          <div>
-            <p className="mb-3 text-xs uppercase tracking-[0.15em] text-ink/40">Intake details</p>
-            <dl className="flex flex-col gap-2 text-sm">
+        <div className="flex flex-col gap-8">
+          <div className="ui-card p-5">
+            <p className="ui-eyebrow mb-4">Intake details</p>
+            <dl className="flex flex-col gap-3.5 text-sm">
               {client.skinType && <Detail label="Skin type" value={client.skinType} />}
               {client.skinConcerns && <Detail label="Skin concerns" value={client.skinConcerns} />}
               {client.allergies && <Detail label="Allergies" value={client.allergies} />}
               {client.currentProducts && <Detail label="Current products" value={client.currentProducts} />}
               {client.medicalConditions && <Detail label="Medical conditions" value={client.medicalConditions} />}
               {client.referralSource && <Detail label="Referral source" value={client.referralSource} />}
+              {!client.skinType &&
+                !client.skinConcerns &&
+                !client.allergies &&
+                !client.currentProducts &&
+                !client.medicalConditions &&
+                !client.referralSource && <p className="text-sm text-ink/30">No intake details yet.</p>}
             </dl>
           </div>
 
           <div>
-            <p className="mb-3 text-xs uppercase tracking-[0.15em] text-ink/40">Appointment history</p>
+            <p className="ui-eyebrow mb-3">Appointment history</p>
             <div className="flex flex-col gap-2">
               {appointments.length === 0 && <p className="text-sm text-ink/30">No appointments yet.</p>}
               {appointments.map((a) => (
-                <div key={a._id} className="border border-ink/10 bg-white px-4 py-3 text-sm">
-                  <p className="font-medium">{a.title}</p>
-                  <p className="text-xs text-ink/40">{format(new Date(a.startTime), 'MMM d, yyyy · h:mm a')}</p>
-                  <p className="mt-1 text-[11px] uppercase tracking-[0.1em] text-brand-500">{a.status}</p>
+                <div key={a._id} className="ui-card px-4 py-3 text-sm">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="font-medium">{a.title}</p>
+                    <StatusPill status={a.status} />
+                  </div>
+                  <p className="mt-0.5 text-xs text-ink/40">{format(new Date(a.startTime), 'MMM d, yyyy · h:mm a')}</p>
                 </div>
               ))}
             </div>
@@ -177,11 +192,27 @@ export function ClientProfile() {
   )
 }
 
+function StatusPill({ status }: { status: string }) {
+  const styles =
+    status === 'cancelled'
+      ? 'border-ink/15 text-ink/45'
+      : status === 'completed'
+        ? 'border-ink/15 text-ink/55'
+        : 'border-brand-500/30 bg-brand-100/40 text-brand-700'
+  return (
+    <span
+      className={`flex-none rounded-full border px-2 py-0.5 text-[10px] font-medium uppercase tracking-[0.1em] ${styles}`}
+    >
+      {status}
+    </span>
+  )
+}
+
 function Detail({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-[11px] uppercase tracking-[0.1em] text-ink/30">{label}</dt>
-      <dd className="text-ink/80">{value}</dd>
+      <dt className="text-[11px] uppercase tracking-[0.1em] text-ink/35">{label}</dt>
+      <dd className="mt-0.5 text-ink/80">{value}</dd>
     </div>
   )
 }

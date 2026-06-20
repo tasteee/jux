@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { useMutation } from 'convex/react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { api } from '../../convex/_generated/api'
 
 const FIELD_GROUPS: Array<{ label: string; key: string; type?: string; full?: boolean }> = [
@@ -53,21 +53,24 @@ export function NewClient() {
   }
 
   return (
-    <div className="p-8">
-      <p className="text-xs uppercase tracking-[0.2em] text-brand-500">New client</p>
-      <h1 className="mb-8 font-display text-3xl tracking-tightest">Intake form</h1>
+    <div className="px-10 py-8">
+      <Link to="/dashboard/clients" className="text-sm text-ink/45 transition-colors hover:text-ink">
+        ← Clients
+      </Link>
+      <p className="mt-4 ui-eyebrow">New client</p>
+      <h1 className="mt-1.5 mb-8 font-display text-3xl tracking-tightest">Intake form</h1>
 
-      <form onSubmit={handleSubmit} className="max-w-3xl">
-        <div className="grid grid-cols-2 gap-4">
+      <form onSubmit={handleSubmit} className="ui-card max-w-3xl p-8">
+        <div className="grid grid-cols-2 gap-5">
           {FIELD_GROUPS.map((field) => (
-            <label key={field.key} className={`flex flex-col gap-1 ${field.full ? 'col-span-2' : ''}`}>
-              <span className="text-xs uppercase tracking-[0.15em] text-ink/50">{field.label}</span>
+            <label key={field.key} className={`flex flex-col gap-1.5 ${field.full ? 'col-span-2' : ''}`}>
+              <span className="ui-label">{field.label}</span>
               {field.full ? (
                 <textarea
                   rows={3}
                   value={fields[field.key] ?? ''}
                   onChange={(e) => setField(field.key, e.target.value)}
-                  className="border border-ink/15 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500"
+                  className="ui-field resize-none"
                 />
               ) : (
                 <input
@@ -75,27 +78,23 @@ export function NewClient() {
                   required={field.key === 'name'}
                   value={fields[field.key] ?? ''}
                   onChange={(e) => setField(field.key, e.target.value)}
-                  className="border border-ink/15 bg-white px-3 py-2 text-sm outline-none focus:border-brand-500"
+                  className="ui-field"
                 />
               )}
             </label>
           ))}
         </div>
 
-        <div className="mt-8 flex gap-3">
+        <div className="mt-8 flex justify-end gap-2 border-t border-ink/10 pt-6">
           <button
             type="button"
             onClick={() => navigate('/dashboard/clients')}
-            className="px-4 py-2.5 text-sm text-ink/50 hover:text-ink"
+            className="ui-btn-ghost"
           >
             Cancel
           </button>
-          <button
-            type="submit"
-            disabled={saving}
-            className="bg-brand-500 px-6 py-2.5 text-sm uppercase tracking-[0.15em] text-paper transition-colors hover:bg-brand-600 disabled:opacity-50"
-          >
-            Save
+          <button type="submit" disabled={saving} className="ui-btn-primary">
+            Save client
           </button>
         </div>
       </form>

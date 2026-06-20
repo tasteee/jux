@@ -54,4 +54,18 @@ export default defineSchema({
     bodyFont: v.string(),
     brandColor: v.string(),
   }).index("by_owner", ["ownerId"]),
+
+  // Booking enquiries submitted from the public marketing site. Persisted so
+  // nothing is lost even if the email notification fails to send.
+  bookingRequests: defineTable({
+    name: v.string(),
+    email: v.optional(v.string()),
+    phone: v.string(),
+    message: v.optional(v.string()),
+    emailStatus: v.union(
+      v.literal("pending"),
+      v.literal("sent"),
+      v.literal("failed"),
+    ),
+  }),
 });

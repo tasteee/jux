@@ -8,6 +8,10 @@ import App from './App.tsx'
 
 const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL as string)
 
+// Safety net: if the theme never resolves, don't leave the slow boot
+// transition active forever. The theme hook normally removes this sooner.
+setTimeout(() => document.documentElement.classList.remove('theme-boot'), 4000)
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ConvexAuthProvider client={convex}>

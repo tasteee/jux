@@ -39,21 +39,21 @@ export function NotesEditor({ clientId, initialContent }: { clientId: Id<'client
   if (!editor) return null
 
   const btn = (active: boolean) =>
-    `px-2.5 py-1.5 text-xs uppercase tracking-[0.1em] transition-colors ${
-      active ? 'bg-brand-500 text-paper' : 'text-ink/60 hover:bg-ink/5'
+    `px-2.5 py-1.5 text-xs font-medium uppercase tracking-[0.1em] transition-colors ${
+      active ? 'bg-brand-500 text-paper' : 'text-ink/60 hover:bg-ink/[0.05]'
     }`
 
   return (
     <div>
-      <div className="mb-2 flex items-center justify-between">
-        <span className="text-xs uppercase tracking-[0.15em] text-ink/40">Client notes</span>
-        <span className="text-xs text-ink/30">
+      <div className="mb-2.5 flex items-center justify-between">
+        <span className="ui-eyebrow">Client notes</span>
+        <span className="text-xs text-ink/35">
           {status === 'saving' ? 'Saving…' : status === 'saved' ? 'Saved' : ''}
         </span>
       </div>
 
       {editor && (
-        <BubbleMenu editor={editor} className="flex border border-ink/10 bg-white shadow-lg">
+        <BubbleMenu editor={editor} className="flex overflow-hidden rounded-lg border border-ink/15 bg-white">
           <button onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()} className={btn(editor.isActive('heading', { level: 2 }))}>
             H1
           </button>
@@ -79,7 +79,7 @@ export function NotesEditor({ clientId, initialContent }: { clientId: Id<'client
         </BubbleMenu>
       )}
 
-      <div className="min-h-[240px] border border-ink/10 bg-white px-5 py-4 text-sm leading-relaxed">
+      <div className="ui-card min-h-[280px] px-6 py-5 text-sm leading-relaxed transition-colors focus-within:border-ink/25">
         <EditorContent editor={editor} />
       </div>
     </div>

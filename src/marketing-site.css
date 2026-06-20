@@ -1,0 +1,21 @@
+#juxtapose-site {
+  max-height: 100vh;
+  overflow-y: scroll;
+}
+
+#owner-button {
+  backdrop-filter: invert(1);
+}
+
+#owner-button-text {
+  color: white;
+}
+
+section:not(#top) {
+  z-index: 9219492149194;
+}
+
+#canvas-word {
+  font-size: 136%;
+  line-height: 40%;
+}

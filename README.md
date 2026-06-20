@@ -1,8 +1,8 @@
-# Rouge — Esthetician Studio Site
+# Juxtapose Skin — Esthetician Studio Site
 
 Single-page marketing site for a premium esthetician/skincare studio. React + TypeScript + Vite, styled with Tailwind CSS v4, animated with Framer Motion (`motion`), smooth-scrolled with Lenis.
 
-All copy, the "Rouge" brand name, and image placeholders are stand-ins — swap in real photography, copy, pricing, and contact details before launch.
+All copy, the "Juxtapose Skin" brand name, and image placeholders are stand-ins — swap in real photography, copy, pricing, and contact details before launch.
 
 ## Stack
 
@@ -13,8 +13,6 @@ All copy, the "Rouge" brand name, and image placeholders are stand-ins — swap 
 
 ## Structure
 
-- `src/components/Reveal.tsx` — `Reveal` (fade/rise on scroll) and `RevealText` (per-word mask reveal) primitives used throughout.
-- `src/components/Magnetic.tsx` — cursor-attraction wrapper for CTA buttons.
 - `src/components/*` — one file per page section (Hero, Philosophy, Services, About, Gallery, Testimonials, Booking, Footer), composed in `src/App.tsx`.
 
 ## Develop

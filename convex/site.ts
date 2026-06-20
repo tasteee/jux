@@ -1,8 +1,26 @@
 import { v } from "convex/values";
+import { getAuthUserId } from "@convex-dev/auth/server";
 import { mutation, query } from "./_generated/server";
 import type { QueryCtx, MutationCtx } from "./_generated/server";
 import type { Id } from "./_generated/dataModel";
 import { requireOwnerId, getSiteOwnerId } from "./lib";
+
+// Identity of the currently signed-in viewer, used by the public site to show
+// the owner's in-context editor. Returns null for anonymous visitors.
+export const viewer = query({
+  args: {},
+  handler: async (ctx) => {
+    const userId = await getAuthUserId(ctx);
+    if (!userId) return null;
+    const user = await ctx.db.get(userId);
+    const ownerId = await getSiteOwnerId(ctx);
+    return {
+      name: user?.name ?? null,
+      email: user?.email ?? null,
+      isOwner: userId === ownerId,
+    };
+  },
+});
 
 async function contentMap(ctx: QueryCtx | MutationCtx, ownerId: Id<"users">) {
   const rows = await ctx.db

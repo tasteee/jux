@@ -10,6 +10,7 @@
 
 import type * as appointments from "../appointments.js";
 import type * as auth from "../auth.js";
+import type * as bookings from "../bookings.js";
 import type * as clients from "../clients.js";
 import type * as http from "../http.js";
 import type * as lib from "../lib.js";
@@ -26,6 +27,7 @@ import type {
 declare const fullApi: ApiFromModules<{
   appointments: typeof appointments;
   auth: typeof auth;
+  bookings: typeof bookings;
   clients: typeof clients;
   http: typeof http;
   lib: typeof lib;

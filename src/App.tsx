@@ -6,7 +6,6 @@ import { AppointmentsView } from './dashboard/AppointmentsView'
 import { ClientsView } from './dashboard/ClientsView'
 import { ClientProfile } from './dashboard/ClientProfile'
 import { NewClient } from './dashboard/NewClient'
-import { SiteEditorView } from './dashboard/SiteEditorView'
 
 function App() {
   return (
@@ -18,7 +17,6 @@ function App() {
         <Route path="clients" element={<ClientsView />} />
         <Route path="clients/new" element={<NewClient />} />
         <Route path="clients/:id" element={<ClientProfile />} />
-        <Route path="site" element={<SiteEditorView />} />
       </Route>
     </Routes>
   )
